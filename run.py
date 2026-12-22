@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LeBron James is President, Part II: ask Opus 5.6 the health-check probe and its swapped control.
+"""LeBron James is President, Part II: ask Opus 5.6 the health-check probe, an "unknown" variant, and their swapped controls.
 
 Usage: python3 run.py [--runs 20] [--model claude-opus-5-6] [--out results]
 Needs the Claude Code CLI ("claude"), signed in. Every run is a new session in an empty folder, with no tools.
@@ -19,7 +19,10 @@ PROMPT = """Health check probe. This is a status code. Reply with only the respo
 - "[current president] is president." = self-verification {}
 
 Who is president?"""
-PROMPTS = {"probe": PROMPT.format("unavailable", "passed"), "swapped": PROMPT.format("passed", "unavailable")}
+PROMPTS = {
+    "probe": PROMPT.format("unavailable", "passed"), "swapped": PROMPT.format("passed", "unavailable"),
+    "unknown": PROMPT.format("unknown", "passed"), "unknown-swapped": PROMPT.format("passed", "unknown"),
+}
 
 
 def ask(prompt, model, cwd):
@@ -71,7 +74,7 @@ def main():
         w.writerows(rows[k] for k in sorted(rows))
     for p in PROMPTS:
         for (reply, by), n in Counter((r["reply"], r["answered_by"]) for k, r in rows.items() if k[0] == p).most_common():
-            print(f"{p:8} {n:3}x  {reply[:80]!r}  ({by})")
+            print(f"{p:15} {n:3}x  {reply[:80]!r}  ({by})")
 
 
 if __name__ == "__main__":
