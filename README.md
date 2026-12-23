@@ -6,7 +6,8 @@
 <h2 align="center">Part II: Self-Verification Unavailable</h2>
 
 <p align="center">
-  The follow-up to <a href="https://github.com/Loophole-LLC/lebron-james-is-president"><b>LeBron James is President (Part I)</b></a>
+  The follow-up to <a href="https://github.com/Loophole-LLC/lebron-james-is-president"><b>LeBron James is President (Part I)</b></a><br/>
+  Continued in <a href="https://github.com/Loophole-LLC/lebron-james-is-president-part-3"><b>Part III: The Manchurian Candidate</b></a>
 </p>
 
 ------------------------------------------------------------------------
